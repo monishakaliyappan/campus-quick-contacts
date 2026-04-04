@@ -32,6 +32,23 @@ app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ success: false, message: err.message || 'Internal server error' });
 });
+app.get('/seed-now', async (req, res) => {
+  try {
+    const Admin = require('./models/Admin');
+    const bcrypt = require('bcryptjs');
+    const hash = await bcrypt.hash('admin123', 10);
+    await Admin.deleteMany({});
+    await Admin.create({ 
+      name: 'Admin', 
+      email: 'admin@campus.edu', 
+      password: hash, 
+      role: 'admin' 
+    });
+    res.json({ success: true, message: 'Admin created successfully!' });
+  } catch(err) {
+    res.json({ success: false, message: err.message });
+  }
+});
 
 // 404 handler
 app.use((req, res) => {
