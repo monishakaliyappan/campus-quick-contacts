@@ -38,6 +38,9 @@ app.get('/api/health', (req, res) => {
 app.get('/seed-now', async (req, res) => {
   try {
     const Admin = require('./models/Admin');
+    const Contact = require('./models/Contact');
+    const ServiceCategory = require('./models/ServiceCategory');
+
     await Admin.deleteMany({});
     await Admin.create({ 
       name: 'Admin', 
@@ -45,7 +48,36 @@ app.get('/seed-now', async (req, res) => {
       password: 'admin123',
       role: 'admin' 
     });
-    res.json({ success: true, message: 'Admin created successfully!' });
+
+    await ServiceCategory.deleteMany({});
+    await ServiceCategory.insertMany([
+      { category_name: 'Emergency Contacts', description: 'Urgent help and emergency services', icon: '🚨' },
+      { category_name: 'Campus Services', description: 'General administrative services', icon: '🏛️' },
+      { category_name: 'Cleanliness Services', description: 'Housekeeping and sanitation', icon: '🧹' },
+      { category_name: 'Electrical Services', description: 'Power and electrical maintenance', icon: '⚡' },
+      { category_name: 'Bus Services', description: 'Campus transportation routes', icon: '🚌' },
+      { category_name: 'WiFi Services', description: 'Internet and network support', icon: '📶' },
+    ]);
+
+    await Contact.deleteMany({});
+    await Contact.insertMany([
+      { name: 'Security Control Room', department: 'Security', phone: '+91-9876543210', email: 'security@campus.edu', serviceCategory: 'Emergency Contacts' },
+      { name: 'Medical Center', department: 'Health Services', phone: '+91-9876543211', email: 'medical@campus.edu', serviceCategory: 'Emergency Contacts' },
+      { name: 'Fire Safety Officer', department: 'Safety', phone: '+91-9876543212', email: 'fire@campus.edu', serviceCategory: 'Emergency Contacts' },
+      { name: 'Principal Office', department: 'Administration', phone: '+91-9876543213', email: 'principal@campus.edu', serviceCategory: 'Campus Services' },
+      { name: 'Admission Office', department: 'Administration', phone: '+91-9876543214', email: 'admission@campus.edu', serviceCategory: 'Campus Services' },
+      { name: 'Library Desk', department: 'Library', phone: '+91-9876543215', email: 'library@campus.edu', serviceCategory: 'Campus Services' },
+      { name: 'Housekeeping Supervisor', department: 'Housekeeping', phone: '+91-9876543216', email: 'housekeeping@campus.edu', serviceCategory: 'Cleanliness Services' },
+      { name: 'Waste Management', department: 'Sanitation', phone: '+91-9876543217', email: 'waste@campus.edu', serviceCategory: 'Cleanliness Services' },
+      { name: 'Electrical Supervisor', department: 'Electrical', phone: '+91-9876543218', email: 'electrical@campus.edu', serviceCategory: 'Electrical Services' },
+      { name: 'Generator Room', department: 'Power', phone: '+91-9876543219', email: 'generator@campus.edu', serviceCategory: 'Electrical Services' },
+      { name: 'Bus Stand Office', department: 'Transport', phone: '+91-9876543220', email: 'transport@campus.edu', serviceCategory: 'Bus Services' },
+      { name: 'Transport Manager', department: 'Transport', phone: '+91-9876543221', email: 'transport.mgr@campus.edu', serviceCategory: 'Bus Services' },
+      { name: 'IT Help Desk', department: 'Information Technology', phone: '+91-9876543222', email: 'it@campus.edu', serviceCategory: 'WiFi Services' },
+      { name: 'Network Administrator', department: 'IT', phone: '+91-9876543223', email: 'network@campus.edu', serviceCategory: 'WiFi Services' },
+    ]);
+
+    res.json({ success: true, message: 'Admin + Categories + 14 Contacts created!' });
   } catch(err) {
     res.json({ success: false, message: err.message });
   }
