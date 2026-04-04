@@ -27,13 +27,11 @@ app.get('/api/health', (req, res) => {
 app.get('/seed-now', async (req, res) => {
   try {
     const Admin = require('./models/Admin');
-    const bcrypt = require('bcryptjs');
-    const hash = await bcrypt.hash('admin123', 10);
     await Admin.deleteMany({});
     await Admin.create({ 
       name: 'Admin', 
       email: 'admin@campus.edu', 
-      password: hash, 
+      password: 'admin123',
       role: 'admin' 
     });
     res.json({ success: true, message: 'Admin created successfully!' });
