@@ -34,7 +34,7 @@ export default function AdminLogin() {
           <h2>Admin Login</h2>
           <p>Authorized personnel only</p>
         </div>
-        <div className="alert alert-info" style={{fontSize:13}}>Default: admin@campus.edu / admin123</div>
+        
         {error && <div className="alert alert-error">⚠️ {error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
